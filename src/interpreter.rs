@@ -59,6 +59,14 @@ impl<'g> Asta<'g> {
                 return None;
             }
 
+            if *operand == "set" && is_variable(left) {
+                match right_val {
+                    Some(x) => env.update(left, x),
+                    None => panic!("Failed with right value"),
+                }
+                return None;
+            }
+
             let left_val = self.eval(left, env);
 
             let Some(Token::Number(left_num)) = left_val else {
@@ -90,7 +98,11 @@ impl<'g> Asta<'g> {
                 }
             }
         } else if is_variable(exp) {
-            return env.lookup(exp).cloned();
+            let token = env
+                .lookup(exp)
+                .expect(&format!("Variable [{exp}] is not defined"));
+
+            return Some(token.clone());
         }
         panic!("un-implemennted {exp}");
     }

@@ -13,14 +13,47 @@ fn main() {
     // eval_exp("[let, a, 5]");
     // eval_exp("[let, a, [+, 2, 3]],[let, b, [*,2,2]] ,[let,c, [+,a,b]],c");
     // eval_exp("[begin, [let, x, 10], [let, y, 20], [+, [*, x,y],30]]");
+    // eval_exp(
+    //     "[begin,
+    //         [let, x, 10],
+    //         [begin,
+    //             [let, x, 20],
+    //             x,
+    //         ],
+    //         x,
+    //     ]",
+    // );
+    eval_exp(
+        "[begin, 
+            [let, value, 10],
+            [let, result, [begin,
+                [let, x, [+, value, 10]],
+                x
+            ]
+        ],
+        result
+        ]",
+    );
+
     eval_exp(
         "[begin,
             [let, x, 10],
-            [begin, 
-                [let, x, 20],
-                x,
+            [begin,
+                [set, x, 20],
+                x
             ],
-            x,
+            x
+        ]",
+    );
+
+    eval_exp(
+        "[begin,
+            [let, x, 10],
+            [begin,
+                [set, x, 200],
+                x
+            ],
+            x
         ]",
     );
 }

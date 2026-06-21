@@ -26,19 +26,28 @@ impl<'a> Enviroment<'a> {
         };
     }
 
-    pub fn lookup(&self, variable_name: &str) -> Option<&Token<'a>> {
+    pub fn update(&mut self, variable_name: &'a str, token: Token<'a>) {
         match self {
-            Enviroment::Empty => panic!("Env is not created!"),
+            Enviroment::Empty => {
+                panic!("Variable [{variable_name}] not found");
+            }
             Enviroment::EnviromentNode { variables, parent } => {
-                if let Some(token) = variables
-                    .get(variable_name)
-                    .or_else(|| parent.lookup(variable_name))
-                {
-                    return Some(token);
+                if variables.contains_key(variable_name) {
+                    variables.insert(variable_name, token);
                 } else {
-                    panic!("Variable [{variable_name}] is not defined")
+                    parent.update(variable_name, token);
                 }
             }
+        };
+    }
+
+    pub fn lookup(&self, variable_name: &str) -> Option<&Token<'a>> {
+        match self {
+            Enviroment::Empty => None,
+
+            Enviroment::EnviromentNode { variables, parent } => variables
+                .get(variable_name)
+                .or_else(|| parent.lookup(variable_name)),
         }
     }
 }
