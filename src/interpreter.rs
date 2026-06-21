@@ -93,7 +93,7 @@ fn split_exp(exp: &str) -> Vec<&str> {
         if chr == ',' {}
         idx += 1;
     }
-    parsed_exp.push(&exp[old_idx..]);
+    parsed_exp.push(&exp[old_idx..].trim());
     parsed_exp
 }
 
